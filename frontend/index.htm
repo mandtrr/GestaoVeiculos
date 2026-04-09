@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Gestão de Veículos</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="db.js"></script>
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <div id="topo">
+        <h1>Gestão de Veículos</h1>
+
+        <button id="carregarLS">(Re)Inicializar BD</button>
+        <button id="limparLS">Limpar BD</button>
+
+        <h2>Adicionar / Editar Veículo</h2>
+        <form id="formVeiculo">
+            <input type="hidden" id="editIndex" />
+            <select id="marcaSelect" required>
+                <option value="">Selecionar marca</option>
+            </select>
+            <select id="modeloSelect" required>
+                <option value="">Selecionar modelo</option>
+            </select>
+            <input type="number" id="ano" placeholder="Ano" required />
+            <input type="date" id="inspecao" required />
+            <label><input type="checkbox" id="vendido" /> Vendido</label>
+            <button type="submit">Guardar</button>
+        </form>
+
+        <h2>Filtros</h2>
+        <select id="fMarca">
+            <option value="">Todas as marcas</option>
+        </select>
+        <select id="fAno">
+            <option value="">Todos os anos</option>
+        </select>
+        <select id="fVendido">
+            <option value="">Todos</option>
+            <option value="false">Disponíveis</option>
+            <option value="true">Vendidos</option>
+        </select>
+
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Ano</th>
+                <th>Última Inspeção</th>
+                <th>Estado</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody id="tabela"></tbody>
+    </table>
+    
+</body>
+
+</html>
